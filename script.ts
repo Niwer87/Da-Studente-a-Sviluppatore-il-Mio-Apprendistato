@@ -1,11 +1,8 @@
-// Script TypeScript per miglioramenti interattivi
-
 interface ScrollPositionTracker {
     current: string;
 }
 
 document.addEventListener('DOMContentLoaded', (): void => {
-    // Smooth scroll per i link di navigazione
     const navLinks: NodeListOf<HTMLAnchorElement> = document.querySelectorAll('.nav-list a');
     
     navLinks.forEach((link: HTMLAnchorElement) => {
@@ -24,7 +21,6 @@ document.addEventListener('DOMContentLoaded', (): void => {
         });
     });
 
-    // Effetto di fade-in per le sezioni quando scrollano in vista
     const sections: NodeListOf<HTMLElement> = document.querySelectorAll('.section');
     const observerOptions: IntersectionObserverInit = {
         threshold: 0.1,
@@ -47,7 +43,6 @@ document.addEventListener('DOMContentLoaded', (): void => {
         observer.observe(section);
     });
 
-    // Evidenzia il link di navigazione attivo mentre scrolli
     window.addEventListener('scroll', (): void => {
         let current: string = '';
         sections.forEach((section: HTMLElement) => {
@@ -67,7 +62,6 @@ document.addEventListener('DOMContentLoaded', (): void => {
     });
 });
 
-// Aggiungi effetto di parallax leggero all'header
 window.addEventListener('scroll', (): void => {
     const header: HTMLElement | null = document.querySelector('.header');
     if (header) {

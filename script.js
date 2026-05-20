@@ -1,7 +1,25 @@
-// Script JavaScript per miglioramenti interattivi
-
 document.addEventListener('DOMContentLoaded', function() {
-    // Smooth scroll per i link di navigazione
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+        document.body.classList.toggle('dark-theme', theme === 'dark');
+        if (themeToggle) {
+            themeToggle.textContent = theme === 'dark' ? 'Tema chiaro' : 'Tema scuro';
+        }
+        localStorage.setItem('theme', theme);
+    }
+
+    if (themeToggle) {
+        applyTheme(currentTheme);
+        themeToggle.addEventListener('click', function() {
+            const nextTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+        });
+    }
+
     const navLinks = document.querySelectorAll('.nav-list a');
     
     navLinks.forEach(link => {
@@ -20,7 +38,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Effetto di fade-in per le sezioni quando scrollano in vista
     const sections = document.querySelectorAll('.section');
     const observerOptions = {
         threshold: 0.1,
@@ -43,7 +60,6 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
 
-    // Evidenzia il link di navigazione attivo mentre scrolli
     window.addEventListener('scroll', function() {
         let current = '';
         sections.forEach(section => {
@@ -61,9 +77,24 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    const scrollTopButton = document.getElementById('scroll-top');
+
+    if (scrollTopButton) {
+        scrollTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                scrollTopButton.classList.add('visible');
+            } else {
+                scrollTopButton.classList.remove('visible');
+            }
+        });
+    }
 });
 
-// Aggiungi effetto di parallax leggero all'header
 window.addEventListener('scroll', function() {
     const header = document.querySelector('.header');
     if (header) {
